@@ -21,3 +21,4 @@ FlyRank Internship Repository
 - Use Conventional Commits
 - Commit small and meaningful changes
 - Keep commit messages descriptive
+- Maintain a consistent project structure
