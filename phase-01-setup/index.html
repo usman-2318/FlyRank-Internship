@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings</title>
+  <!-- Google Fonts for typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <h1>Account Settings</h1>
+        <p class="subtitle">Manage your profile details and select your preferred application theme.</p>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="settings-card" aria-labelledby="form-title">
+        <h2 id="form-title" class="sr-only">Profile Settings Form</h2>
+        
+        <!-- Live region for general status messages (e.g. Success notifications) -->
+        <div id="statusMessage" class="status-message" aria-live="polite" role="status"></div>
+
+        <form id="settingsForm" novalidate>
+          
+          <!-- Name Field Group -->
+          <div class="form-group">
+            <label for="fullName">Full Name <span class="required-indicator" aria-hidden="true">*</span></label>
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                id="fullName" 
+                name="fullName" 
+                required 
+                aria-required="true"
+                aria-describedby="fullNameError"
+                placeholder="John Doe"
+                autocomplete="name"
+              >
+              <span class="focus-border" aria-hidden="true"></span>
+            </div>
+            <div id="fullNameError" class="error-message" aria-live="polite"></div>
+          </div>
+
+          <!-- Email Field Group -->
+          <div class="form-group">
+            <label for="email">Email Address <span class="required-indicator" aria-hidden="true">*</span></label>
+            <div class="input-wrapper">
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                required 
+                aria-required="true"
+                aria-describedby="emailError"
+                placeholder="john.doe@example.com"
+                autocomplete="email"
+              >
+              <span class="focus-border" aria-hidden="true"></span>
+            </div>
+            <div id="emailError" class="error-message" aria-live="polite"></div>
+          </div>
+
+          <!-- Theme Select Group -->
+          <div class="form-group">
+            <label for="themeSelect">Preferences Theme</label>
+            <div class="select-wrapper">
+              <select id="themeSelect" name="theme" aria-describedby="themeHelp">
+                <option value="light">Light Theme</option>
+                <option value="dark">Dark Theme</option>
+              </select>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </div>
+            <p id="themeHelp" class="field-help">Choose between light and dark visual themes for the interface.</p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="form-actions">
+            <button type="submit" id="saveButton" class="btn-primary">
+              <span class="button-text">Save Changes</span>
+              <span class="button-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+        </form>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>&copy; 2026 FlyRank Internship. Crafted with semantic HTML, modern CSS, and JavaScript.</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

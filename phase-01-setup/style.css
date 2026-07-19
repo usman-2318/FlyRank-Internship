@@ -1,0 +1,385 @@
+/* CSS Reset and Font Import */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Dynamic Palette Tokens (Violet Accent) */
+  --primary-h: 245;
+  --primary-s: 75%;
+  --primary-l: 60%;
+  
+  --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+  --primary-hover: hsl(var(--primary-h), var(--primary-s), calc(var(--primary-l) - 8%));
+  --primary-active: hsl(var(--primary-h), var(--primary-s), calc(var(--primary-l) - 15%));
+  --primary-focus-outline: hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.35);
+  
+  /* Light Theme Variables */
+  --bg-app: linear-gradient(135deg, hsl(220, 20%, 97%) 0%, hsl(220, 30%, 92%) 100%);
+  --bg-card: hsl(0, 0%, 100%);
+  --text-main: hsl(224, 15%, 15%);
+  --text-muted: hsl(220, 9%, 45%);
+  --border-color: hsl(220, 13%, 85%);
+  --border-hover: hsl(220, 13%, 70%);
+  --input-bg: hsl(0, 0%, 100%);
+  
+  /* Status Color Tokens */
+  --error: hsl(0, 84%, 55%);
+  --error-bg: hsl(0, 100%, 97%);
+  --error-border: hsl(0, 75%, 90%);
+  
+  --success: hsl(142, 60%, 40%);
+  --success-bg: hsl(142, 60%, 96%);
+  --success-border: hsl(142, 50%, 88%);
+  
+  /* Shadows and Curves */
+  --shadow-card: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  --shadow-input-focus: 0 0 0 4px var(--primary-focus-outline);
+  --shadow-input-error: 0 0 0 4px rgba(239, 68, 68, 0.15);
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --max-width: 520px;
+}
+
+/* Dark Theme Variables Override */
+body.dark-theme {
+  --bg-app: linear-gradient(135deg, hsl(224, 25%, 8%) 0%, hsl(224, 25%, 12%) 100%);
+  --bg-card: hsl(224, 25%, 14%);
+  --text-main: hsl(210, 20%, 98%);
+  --text-muted: hsl(218, 12%, 68%);
+  --border-color: hsl(224, 20%, 22%);
+  --border-hover: hsl(224, 20%, 32%);
+  --input-bg: hsl(224, 25%, 11%);
+  
+  --error: hsl(0, 90%, 65%);
+  --error-bg: hsl(0, 50%, 11%);
+  --error-border: hsl(0, 50%, 18%);
+  
+  --success: hsl(142, 70%, 45%);
+  --success-bg: hsl(142, 50%, 10%);
+  --success-border: hsl(142, 45%, 16%);
+  
+  --shadow-card: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  --shadow-input-focus: 0 0 0 4px var(--primary-focus-outline);
+  --shadow-input-error: 0 0 0 4px rgba(239, 68, 68, 0.3);
+}
+
+/* Base Styles */
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-app);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  line-height: 1.5;
+  transition: background var(--transition-normal), color var(--transition-fast);
+}
+
+/* Utility Screen Reader Class for Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Container Structure */
+.app-container {
+  width: 100%;
+  max-width: var(--max-width);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header Styling */
+.app-header {
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+  background: linear-gradient(to right, var(--primary), hsl(var(--primary-h), 100%, 75%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-header .subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Settings Card styling */
+.settings-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: background-color var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+@media (max-width: 480px) {
+  .settings-card {
+    padding: 24px 16px;
+  }
+}
+
+/* Form Layout styles */
+#settingsForm {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required-indicator {
+  color: var(--error);
+  font-size: 1rem;
+}
+
+/* Input Wrapper & Inputs */
+.input-wrapper, .select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Subtle Hover States */
+input[type="text"]:hover,
+input[type="email"]:hover,
+select:hover {
+  border-color: var(--border-hover);
+}
+
+/* Custom Interactive Focus States */
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-input-focus);
+}
+
+/* Select wrapper specifics */
+.select-wrapper select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 44px;
+}
+
+.select-arrow {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 6px;
+  background-color: var(--text-muted);
+  clip-path: polygon(100% 0, 0 0, 50% 100%);
+  pointer-events: none;
+  transition: background-color var(--transition-fast);
+}
+
+select:focus + .select-arrow {
+  background-color: var(--primary);
+}
+
+/* Help Text */
+.field-help {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Error States */
+.form-group.has-error input {
+  border-color: var(--error);
+}
+
+.form-group.has-error input:focus {
+  box-shadow: var(--shadow-input-error);
+}
+
+.error-message {
+  font-size: 0.825rem;
+  color: var(--error);
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--transition-fast) ease, transform var(--transition-fast) ease;
+}
+
+.form-group.has-error .error-message {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Status Banner styling */
+.status-message {
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: none;
+  margin-bottom: 8px;
+  animation: slideInDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.status-message.success {
+  display: flex;
+  align-items: center;
+  color: var(--success);
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+}
+
+.status-message.error {
+  display: flex;
+  align-items: center;
+  color: var(--error);
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+}
+
+/* Save button styling */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: var(--primary);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.2);
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 8px 12px -2px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.3);
+}
+
+.btn-primary:active {
+  background-color: var(--primary-active);
+  transform: translateY(1px);
+}
+
+/* Focus styles for keyboard users */
+.btn-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+  background-color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* Spinner for Loading State */
+.button-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  display: none;
+  animation: spin 0.6s linear infinite;
+}
+
+.btn-loading .button-spinner {
+  display: inline-block;
+}
+
+.btn-loading .button-text {
+  opacity: 0;
+}
+
+/* Footer Styling */
+.app-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
