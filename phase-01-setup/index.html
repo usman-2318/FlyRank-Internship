@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings Dashboard | FlyRank</title>
+  <meta name="description" content="Manage your account preferences, security credentials, notification toggles, and user profile with real-time validation.">
+  <!-- Google Fonts - Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Elements for Glassmorphism -->
+  <div class="bg-gradient-circle bg-circle-1"></div>
+  <div class="bg-gradient-circle bg-circle-2"></div>
+
+  <!-- Settings Dashboard Container -->
+  <main class="settings-container" id="main-container">
+    <!-- Sidebar Navigation -->
+    <aside class="settings-sidebar">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <h2>FlyRank</h2>
+          <span>Account Hub</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Settings Categories">
+        <button type="button" class="nav-tab active" data-tab="profile-tab" id="tab-btn-profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Profile Settings
+        </button>
+        <button type="button" class="nav-tab" data-tab="security-tab" id="tab-btn-security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Security & Auth
+        </button>
+        <button type="button" class="nav-tab" data-tab="notifications-tab" id="tab-btn-notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Notifications
+        </button>
+        <button type="button" class="nav-tab" data-tab="preferences-tab" id="tab-btn-preferences">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="21" x2="4" y2="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="4" y1="10" x2="4" y2="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="12" y1="21" x2="12" y2="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="12" y1="8" x2="12" y2="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="20" y1="21" x2="20" y2="16" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="20" y1="12" x2="20" y2="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="1" y1="14" x2="7" y2="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="9" y1="8" x2="15" y2="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="17" y1="16" x2="23" y2="16" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Preferences
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="version-tag">v1.2.0 (Stable)</span>
+      </div>
+    </aside>
+
+    <!-- Main Settings Form Panel -->
+    <div class="settings-content">
+      <form id="settings-form" novalidate autocomplete="off">
+        
+        <!-- Profile Settings Panel -->
+        <section class="settings-panel active" id="profile-tab" role="tabpanel" aria-labelledby="tab-btn-profile">
+          <div class="panel-header">
+            <h3>Profile Settings</h3>
+            <p>Customize your public profile, avatar, and contact details.</p>
+          </div>
+
+          <div class="avatar-upload-section">
+            <div class="avatar-wrapper" id="avatar-drop-zone">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%236366f1'/><text x='50%' y='55%' font-family='Plus Jakarta Sans' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>JD</text></svg>" alt="User Avatar" class="avatar-preview" id="avatar-preview">
+              <label for="avatar-input" class="avatar-edit-badge" title="Change Avatar" aria-label="Change Avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </label>
+              <input type="file" id="avatar-input" accept="image/*" class="hidden-input">
+            </div>
+            <div class="avatar-info">
+              <h4>Profile Picture</h4>
+              <p>JPG, PNG or WEBP. Max size 2MB. Drag & drop or click to upload.</p>
+              <span id="avatar-error" class="validation-message error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <!-- Full Name field -->
+            <div class="form-group" id="group-display-name">
+              <label for="display-name">Full Name <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <input type="text" id="display-name" name="displayName" required minlength="3" maxlength="50" placeholder="e.g. John Doe">
+                <span class="status-indicator"></span>
+              </div>
+              <span id="display-name-error" class="validation-message error" aria-live="polite"></span>
+              <span class="field-hint">Minimum 3 characters, alphabets and spaces only.</span>
+            </div>
+
+            <!-- Email field -->
+            <div class="form-group" id="group-email">
+              <label for="email">Email Address <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </span>
+                <input type="email" id="email" name="email" required placeholder="e.g. john@example.com">
+                <span class="status-indicator"></span>
+              </div>
+              <span id="email-error" class="validation-message error" aria-live="polite"></span>
+              <span class="field-hint">We'll send updates and verification codes here.</span>
+            </div>
+
+            <!-- Bio field -->
+            <div class="form-group full-width" id="group-bio">
+              <div class="label-with-counter">
+                <label for="bio">Biography</label>
+                <span class="char-count" id="bio-counter">0 / 160</span>
+              </div>
+              <div class="textarea-wrapper">
+                <textarea id="bio" name="bio" rows="4" maxlength="160" placeholder="Brief description for your profile details..."></textarea>
+              </div>
+              <span id="bio-error" class="validation-message error" aria-live="polite"></span>
+              <span class="field-hint">A brief description about yourself, visible to public search engines.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Security Settings Panel -->
+        <section class="settings-panel" id="security-tab" role="tabpanel" aria-labelledby="tab-btn-security">
+          <div class="panel-header">
+            <h3>Security & Authentication</h3>
+            <p>Update your password and configure account access credentials.</p>
+          </div>
+
+          <div class="form-grid">
+            <!-- Current Password -->
+            <div class="form-group full-width" id="group-current-password">
+              <label for="current-password">Current Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <input type="password" id="current-password" name="currentPassword" placeholder="Enter your current password">
+                <button type="button" class="password-toggle" aria-label="Toggle Password Visibility">
+                  <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                </button>
+                <span class="status-indicator"></span>
+              </div>
+              <span id="current-password-error" class="validation-message error" aria-live="polite"></span>
+              <span class="field-hint">Required to verify identity if changing password.</span>
+            </div>
+
+            <!-- New Password -->
+            <div class="form-group" id="group-new-password">
+              <label for="new-password">New Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.778-7.778zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                  </svg>
+                </span>
+                <input type="password" id="new-password" name="newPassword" placeholder="Min. 8 characters">
+                <button type="button" class="password-toggle" aria-label="Toggle Password Visibility">
+                  <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                </button>
+                <span class="status-indicator"></span>
+              </div>
+              
+              <!-- Password Strength Meter -->
+              <div class="strength-meter-container">
+                <div class="strength-meter-bar">
+                  <div class="bar-fill" id="strength-meter-fill"></div>
+                </div>
+                <div class="strength-labels">
+                  <span class="strength-text" id="strength-text">Password Strength</span>
+                  <span class="strength-desc" id="strength-desc">None</span>
+                </div>
+              </div>
+              
+              <span id="new-password-error" class="validation-message error" aria-live="polite"></span>
+              <span class="field-hint">Must include uppercase, lowercase, a number and a special character.</span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group" id="group-confirm-password">
+              <label for="confirm-password">Confirm Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22,4 12,14.01 9,11.01"/>
+                  </svg>
+                </span>
+                <input type="password" id="confirm-password" name="confirmPassword" placeholder="Repeat your new password">
+                <button type="button" class="password-toggle" aria-label="Toggle Password Visibility">
+                  <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                </button>
+                <span class="status-indicator"></span>
+              </div>
+              <span id="confirm-password-error" class="validation-message error" aria-live="polite"></span>
+              <span class="field-hint">Must match the new password above.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications Settings Panel -->
+        <section class="settings-panel" id="notifications-tab" role="tabpanel" aria-labelledby="tab-btn-notifications">
+          <div class="panel-header">
+            <h3>Notifications Preferences</h3>
+            <p>Configure how and when you receive communications from the system.</p>
+          </div>
+
+          <div class="notifications-list">
+            <!-- Toggle 1 -->
+            <div class="notification-item">
+              <div class="notif-details">
+                <span class="notif-title">Email Security Alerts</span>
+                <p>Receive email notification when security events or password modifications happen.</p>
+              </div>
+              <div class="switch-wrapper">
+                <label class="switch-toggle" for="notify-security">
+                  <input type="checkbox" id="notify-security" name="notifySecurity" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Toggle 2 -->
+            <div class="notification-item">
+              <div class="notif-details">
+                <span class="notif-title">Push Notifications</span>
+                <p>Allow browser reminders about task completions, comments, and project invites.</p>
+              </div>
+              <div class="switch-wrapper">
+                <label class="switch-toggle" for="notify-push">
+                  <input type="checkbox" id="notify-push" name="notifyPush">
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Toggle 3 -->
+            <div class="notification-item">
+              <div class="notif-details">
+                <span class="notif-title">Weekly Digest</span>
+                <p>Receive weekly summary reports of project metrics, progress, and performance audits.</p>
+              </div>
+              <div class="switch-wrapper">
+                <label class="switch-toggle" for="notify-digest">
+                  <input type="checkbox" id="notify-digest" name="notifyDigest" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Preferences Panel -->
+        <section class="settings-panel" id="preferences-tab" role="tabpanel" aria-labelledby="tab-btn-preferences">
+          <div class="panel-header">
+            <h3>System Preferences</h3>
+            <p>Customize your language, interface themes, and viewing behavior.</p>
+          </div>
+
+          <div class="form-grid">
+            <!-- Language Dropdown -->
+            <div class="form-group full-width" id="group-language">
+              <label for="language-select">Interface Language</label>
+              <div class="select-wrapper">
+                <select id="language-select" name="language">
+                  <option value="en">English (US)</option>
+                  <option value="es">Español (ES)</option>
+                  <option value="fr">Français (FR)</option>
+                  <option value="de">Deutsch (DE)</option>
+                  <option value="ja">日本語 (JA)</option>
+                </select>
+                <span class="select-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </div>
+              <span class="field-hint">Translates titles, system buttons, notifications, and menus.</span>
+            </div>
+
+            <!-- Custom Radio Theme Selection Cards -->
+            <div class="form-group full-width">
+              <label>Interface Theme</label>
+              <div class="theme-cards-grid">
+                
+                <!-- Light Theme -->
+                <label class="theme-card-option" for="theme-light">
+                  <input type="radio" id="theme-light" name="themeSelection" value="light">
+                  <div class="theme-card-content">
+                    <div class="theme-visual light-mode-preview">
+                      <div class="ui-mockup">
+                        <span class="block-title"></span>
+                        <span class="block-bar"></span>
+                        <span class="block-bar short"></span>
+                      </div>
+                    </div>
+                    <div class="theme-meta">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                      </svg>
+                      <span>Light</span>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Dark Theme -->
+                <label class="theme-card-option" for="theme-dark">
+                  <input type="radio" id="theme-dark" name="themeSelection" value="dark" checked>
+                  <div class="theme-card-content">
+                    <div class="theme-visual dark-mode-preview">
+                      <div class="ui-mockup">
+                        <span class="block-title"></span>
+                        <span class="block-bar"></span>
+                        <span class="block-bar short"></span>
+                      </div>
+                    </div>
+                    <div class="theme-meta">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                      </svg>
+                      <span>Dark</span>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- System Theme -->
+                <label class="theme-card-option" for="theme-system">
+                  <input type="radio" id="theme-system" name="themeSelection" value="system">
+                  <div class="theme-card-content">
+                    <div class="theme-visual system-mode-preview">
+                      <div class="ui-mockup">
+                        <span class="block-title"></span>
+                        <span class="block-bar"></span>
+                        <span class="block-bar short"></span>
+                      </div>
+                    </div>
+                    <div class="theme-meta">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                      </svg>
+                      <span>System</span>
+                    </div>
+                  </div>
+                </label>
+                
+              </div>
+              <span class="field-hint">Matches the application UI to your operating system's configuration.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Form Submission Footer Actions -->
+        <footer class="form-actions">
+          <button type="button" class="btn btn-secondary" id="reset-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 4v6h-6M1 20v-6h6"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            Reset Form
+          </button>
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            <span class="btn-spinner hidden" id="btn-spinner"></span>
+            <span class="btn-text" id="btn-text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+              </svg>
+              Save Changes
+            </span>
+          </button>
+        </footer>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- Custom Success/Error Toast Notifications Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
