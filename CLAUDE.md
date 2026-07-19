@@ -22,3 +22,9 @@ FlyRank Internship Repository
 - Commit small and meaningful changes
 - Keep commit messages descriptive
 - Maintain a consistent project structure
+
+## Project Rules
+
+- All forms must use client-side validation.
+- Every input must have an associated label.
+- Error messages must be displayed below invalid inputs.
