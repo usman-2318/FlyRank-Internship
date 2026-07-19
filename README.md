@@ -24,3 +24,6 @@ Frontend Engineering
 - Node.js
 - Git & GitHub
 - Cursor IDE
+## Repository Structure
+
+This repository is organized by internship phases and tasks.
